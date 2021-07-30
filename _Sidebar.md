@@ -1,4 +1,4 @@
-# Home
+[https://github.com/Clos3y/Genetic_Algorithm_Osiris/wiki](Home)
 
 # Genetic Algorithm
 

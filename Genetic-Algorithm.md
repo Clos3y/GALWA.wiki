@@ -1,1 +1,7 @@
-Test test
+# gaclass.py
+
+# main.py
+
+# individualclass.py
+
+# generationclass.py

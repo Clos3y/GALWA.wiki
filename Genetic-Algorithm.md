@@ -71,6 +71,30 @@ Does what it says on the tin: outputs the present simulation status in the forma
     Parameter 2: ...
     ................
 
+Can be removed without any negative consequences.
+
 ### `repopulate(self,NewPop,History)`
 
-The present (paused here for the day)
+Creates all generations past the progenitor (gen 0). 
+
+It simply assigns the `NewPop` to the generation's population attribute. It then checks whether or not the individuals have an assigned merit value, and creates one if they do not.
+
+### `mating_stage(self,History)`
+
+This is the meat of the code, the heart of the algorithm. 
+
+The population is sorted by merit value, and the top 50% of performers are cloned into the next generation. The parameters associated with each of these individuals are copied into a 'gene pool' list. Then, for the remaining spaces in the new population, the new individuals are generated either via `crossover_stage` or `mutation_stage`. These branch with a fixed probability.
+
+### `crossover_stage(self,History)`
+
+Creates a new individual.
+
+Given the gene pool created in `mating_stage`, the genes are shuffled, and then a new individual is created by choosing the last element of the list. The individual is checked against the `History` list, and if it already exists, we just use the existing data, since it will already have a calculated merit value.
+
+### `mating_stage(self,History)`
+
+Creates a new individual, but a parameter is mutated.
+
+Given the gene pool created in `mating_stage`, the genes are shuffled. Then, one parameter is randomly chosen to be mutated, and by mutated, we simply mean changed to another valid value.
+
+The individual is checked against the `History` list, and if it already exists, we just use the existing data, since it will already have a calculated merit value.
